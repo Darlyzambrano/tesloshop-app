@@ -9,12 +9,18 @@ export class FilesService {
   
     getStaticProductImage( imageName: string ) {
 
-        const path = join( __dirname, '../../static/products', imageName );
+        const dir = join( __dirname, '../../static/products' );
+        const path = join( dir, imageName );
+        const fallback = join( dir, '_placeholder.jpg' );
 
-        if ( !existsSync(path) ) 
-            throw new BadRequestException(`No product found with image ${ imageName }`);
+        if ( existsSync( path ) ) {
+            return path;
+        }
+        if ( existsSync( fallback ) ) {
+            return fallback;
+        }
 
-        return path;
+        throw new BadRequestException(`No product found with image ${ imageName }`);
     }
 
 

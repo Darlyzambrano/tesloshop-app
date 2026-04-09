@@ -45,14 +45,14 @@
             class="btn btn-ghost"
             routerLinkActive="text-secondary"
           >
-            Kids
+            Niños
           </a>
         </li>
       </ul>
     </div>
     <a routerLink="/" class="btn btn-ghost text-xl font-montserrat">
       Teslo
-      <span class="text-secondary">| Shop</span>
+      <span class="text-secondary">| Tienda</span>
     </a>
   </div>
   <div class="navbar-center hidden lg:flex">
@@ -81,14 +81,14 @@
           class="btn btn-ghost"
           routerLinkActive="text-secondary"
         >
-          Kids
+          Niños
         </a>
       </li>
     </ul>
   </div>
   <div class="navbar-end gap-4">
     @if (authService.isAdmin()) {
-    <a routerLink="/admin" class="btn text-accent">Admin Panel</a>
+    <a routerLink="/admin" class="btn text-accent">Panel de administración</a>
     }
     <!--  -->
 
@@ -102,7 +102,7 @@
     }
     <!--  -->
     @else if ( authService.authStatus() === 'not-authenticated' ) {
-    <a routerLink="/auth/login" class="btn btn-secondary">Login</a>
+    <a routerLink="/auth/login" class="btn btn-secondary">Iniciar sesión</a>
     }
     <!--  -->
     @else {
